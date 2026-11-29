@@ -701,6 +701,14 @@ def test_app_icons_are_served_without_a_session(ctx, capsys):
         assert 'rel="apple-touch-icon"' in c.get("/login").text
 
 
+def test_lesson_pages_get_long_words_wrapped(ctx):
+    """Every lesson links /static/lesson-fonts.css. A quiz question with code in it once made a page wider than a phone set to larger text."""
+    main, cli, tmp = ctx
+    with client(main) as c:
+        css = c.get("/static/lesson-fonts.css").text
+    assert "body { overflow-wrap: break-word; }" in css
+
+
 def test_cli_reset_and_remove(ctx, capsys):
     main, cli, tmp = ctx
     c = ready_user(main, cli, capsys)
