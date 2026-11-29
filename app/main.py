@@ -1470,9 +1470,8 @@ def lesson_context(lesson):
     mark = "BAI-" + secrets.token_hex(8)
     points = "\n".join("- " + p for p in lesson["summary"])
     cards = "\n".join(f"- {x['q']} {x['a']}" for x in lesson["cards"])
-    quiz = "\n".join(
-        f"- {x['q']} Lựa chọn: {'; '.join(x['options'])}. Đáp án: {x['options'][x['answer']]}. {x.get('why', '')}" for x in lesson["quiz"]
-    )
+    # No answer and no explanation: the learner may ask about a question before answering it, and the page shows "why" after.
+    quiz = "\n".join(f"- {x['q']} Lựa chọn: {'; '.join(x['options'])}." for x in lesson["quiz"])
     data = (
         f"Tiêu đề: {lesson['title']}\n\nTóm tắt:\n{points}\n\nÝ quan trọng:\n{cards}\n\nCâu hỏi kiểm tra:\n{quiz}\n\n"
         f"Nội dung bài:\n{lesson.get('content', '')}"

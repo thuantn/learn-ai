@@ -203,6 +203,7 @@ def test_prompt_keeps_author_text_in_the_data_block(ctx):
     assert end == "\n" + ctx.main.ai.DATA_REMINDER and bad_title not in instructions and "cướp biển" not in instructions
     for text in (bad_title, "ý 1", "Hỏi thẻ", "Câu quiz", "cướp biển"):
         assert text in block
+    assert "Đáp án" not in prompt and "vì B" not in prompt, "the Ask box must not hand out quiz answers"
     assert "dữ liệu" in instructions and "không đề cập" in instructions
     assert len(prompt) < 82000
 
